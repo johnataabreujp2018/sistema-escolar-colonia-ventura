@@ -56,6 +56,8 @@ Inicialização
 
 window.onload = ()=>{
 
+    Banco.iniciar();
+
     atualizarDashboard();
 
 }
