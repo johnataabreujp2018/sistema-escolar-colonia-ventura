@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EducaTefé - Sistema Escolar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <aside class="menu">
+
+        <div class="logo">
+            <h2>📚 EducaTefé</h2>
+            <span>SEMED - Tefé</span>
+        </div>
+
+        <nav>
+
+            <button onclick="mostrarTela('dashboard')">
+                🏠 Dashboard
+            </button>
+
+            <button onclick="mostrarTela('turmas')">
+                🏫 Turmas
+            </button>
+
+            <button onclick="mostrarTela('alunos')">
+                👨‍🎓 Alunos
+            </button>
+
+            <button onclick="mostrarTela('professores')">
+                👨‍🏫 Professores
+            </button>
+
+            <button onclick="mostrarTela('notas')">
+                📝 Lançamento de Notas
+            </button>
+
+            <button onclick="mostrarTela('boletins')">
+                📄 Boletins
+            </button>
+
+            <button onclick="mostrarTela('relatorios')">
+                📊 Relatórios
+            </button>
+
+            <button onclick="mostrarTela('configuracoes')">
+                ⚙ Configurações
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <main>
+
+        <section id="dashboard" class="pagina">
+
+            <h1>Dashboard</h1>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Turmas</h3>
+                    <span id="totalTurmas">0</span>
+                </div>
+
+                <div class="card">
+                    <h3>Alunos</h3>
+                    <span id="totalAlunos">0</span>
+                </div>
+
+                <div class="card">
+                    <h3>Professores</h3>
+                    <span id="totalProfessores">0</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="turmas" class="pagina oculto">
+
+            <h1>Cadastro de Turmas</h1>
+
+            <button id="novaTurma">
+                ➕ Nova Turma
+            </button>
+
+            <div id="listaTurmas"></div>
+
+        </section>
+
+        <section id="alunos" class="pagina oculto">
+
+            <h1>Cadastro de Alunos</h1>
+
+            <button id="novoAluno">
+                ➕ Novo Aluno
+            </button>
+
+            <div id="listaAlunos"></div>
+
+        </section>
+
+        <section id="professores" class="pagina oculto">
+
+            <h1>Cadastro de Professores</h1>
+
+            <div id="listaProfessores"></div>
+
+        </section>
+
+        <section id="notas" class="pagina oculto">
+
+            <h1>Lançamento de Notas</h1>
+
+            <p>Em desenvolvimento...</p>
+
+        </section>
+
+        <section id="boletins" class="pagina oculto">
+
+            <h1>Boletins</h1>
+
+            <button>
+                📄 Boletim Individual
+            </button>
+
+            <button>
+                📄 Boletins da Turma
+            </button>
+
+        </section>
+
+        <section id="relatorios" class="pagina oculto">
+
+            <h1>Relatórios</h1>
+
+        </section>
+
+        <section id="configuracoes" class="pagina oculto">
+
+            <h1>Configurações</h1>
+
+        </section>
+
+    </main>
+
+<script src="js/banco.js"></script>
+<script src="js/turmas.js"></script>
+<script src="js/alunos.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
