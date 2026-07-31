@@ -1,42 +1,48 @@
-/* ==========================================================
-   EducaTefé
-   Versão 1.0
+// ========================================
+// Sistema Escolar Colônia Ventura
+// login.js
+// ========================================
 
-   Login do Sistema
-========================================================== */
+// Usuários temporários (serão substituídos pelo cadastro depois)
+const usuarios = [
+    {
+        usuario: "secretaria",
+        senha: "123456",
+        perfil: "Secretaria"
+    },
+    {
+        usuario: "professor",
+        senha: "123456",
+        perfil: "Professor"
+    }
+];
 
-function entrarComoSecretaria(){
+// Função de login
+function fazerLogin(usuario, senha) {
 
-    let senha = prompt("Senha da Secretaria");
+    const usuarioEncontrado = usuarios.find(u =>
+        u.usuario === usuario && u.senha === senha
+    );
 
-    if(senha==="123456"){
-
-        alert("Bem-vindo(a), Secretaria!");
-
-        mostrarTela("dashboard");
-
-        return;
-
+    if (!usuarioEncontrado) {
+        alert("Usuário ou senha inválidos!");
+        return false;
     }
 
-    alert("Senha incorreta.");
+    localStorage.setItem("usuarioLogado", JSON.stringify(usuarioEncontrado));
 
+    alert("Bem-vindo, " + usuarioEncontrado.perfil + "!");
+
+    return true;
 }
 
-function entrarComoProfessor(){
+// Logout
+function sairSistema() {
+    localStorage.removeItem("usuarioLogado");
+    location.reload();
+}
 
-    let senha = prompt("Senha do Professor");
-
-    if(senha==="123456"){
-
-        alert("Bem-vindo(a), Professor!");
-
-        mostrarTela("dashboard");
-
-        return;
-
-    }
-
-    alert("Senha incorreta.");
-
+// Retorna usuário logado
+function usuarioLogado() {
+    return JSON.parse(localStorage.getItem("usuarioLogado"));
 }
